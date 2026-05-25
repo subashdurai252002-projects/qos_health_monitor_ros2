@@ -37,9 +37,18 @@ private:
     if (registration_count_ < 5)
     {
       std_msgs::msg::String register_msg;
-      register_msg.data = "Node 7,/node7/heartbeat,500,1000,NODE7_FAILURE";
-      register_pub_->publish(register_msg);
 
+      register_msg.data =
+        "Node 7|/node7/heartbeat|NODE7_FAILURE|"
+        "reliability=reliable;"
+        "history=keep_last;"
+        "depth=10;"
+        "durability=volatile;"
+        "deadline_ms=500;"
+        "liveliness=manual_by_topic;"
+        "liveliness_lease_ms=1000";
+
+      register_pub_->publish(register_msg);
       registration_count_++;
     }
 
